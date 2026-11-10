@@ -211,7 +211,7 @@ void display_set_light_sleep(uint8_t enabled) {
 void display_wipe(void) {
 #ifdef BB_EPAPER
 
-#ifdef BOARD_TRMNL_4CLR
+#if defined(BOARD_TRMNL_4CLR) || defined(BOARD_XIAO_EPAPER_DISPLAY_4CLR)
   int refreshCount = 2;
 #else
   int refreshCount = 60;

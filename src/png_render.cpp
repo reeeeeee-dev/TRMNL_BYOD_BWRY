@@ -140,7 +140,7 @@ int png_draw_6clr(PNGDRAW *pDraw) {
   return 1; // continue decoding
 } /* png_draw_6clr() */
 
-#ifdef BOARD_TRMNL_4CLR
+#if defined(BOARD_TRMNL_4CLR) || defined(BOARD_XIAO_EPAPER_DISPLAY_4CLR)
 //
 // Draw the PNG image into the local framebuffer memory using the drawPixel() method
 // to do color translation and to properly format the memory layout
@@ -262,7 +262,7 @@ int png_draw_4clr(PNGDRAW *pDraw) {
   }
   return 1; // continue decoding
 } /* png_draw4clr() */
-#endif // BOARD_TRMNL_4CLR (4 color only)
+#endif // BOARD_TRMNL_4CLR || BOARD_XIAO_EPAPER_DISPLAY_4CLR (4 color only)
 
 int png_draw(PNGDRAW *pDraw) {
   int x;
@@ -577,7 +577,7 @@ int png_to_epd(const uint8_t *pPNG, int iDataSize, bool bPrevious) {
         bbep.writePlane(); // send the pixels to the display panel
         return REFRESH_FAST;
       }
-#ifdef BOARD_TRMNL_4CLR
+#if defined(BOARD_TRMNL_4CLR) || defined(BOARD_XIAO_EPAPER_DISPLAY_4CLR)
       Log_info("%s [%d]: decoding for 4-color EPD\r\n", __FILE__, __LINE__);
       png->openRAM((uint8_t *)pPNG, iDataSize, png_draw_4clr);
       bbep.startWrite(PLANE_1); // start writing image data
@@ -594,7 +594,7 @@ int png_to_epd(const uint8_t *pPNG, int iDataSize, bool bPrevious) {
       }
       delete (png); // free the decoder instance
       return REFRESH_FULL;
-#endif // BOARD_TRMNL_4CLR
+#endif // BOARD_TRMNL_4CLR || BOARD_XIAO_EPAPER_DISPLAY_4CLR
       bbep.setAddrWindow(0, 0, bbep.width(), bbep.height());
       if (png->getBpp() == 1 ||
           (png->getBpp() == 2 && png_count_colors(png, pPNG, iDataSize) == 2)) { // 1-bit image (single plane)
